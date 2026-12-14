@@ -9,7 +9,7 @@
   <meta name="author" content="Minghao Zou">
   <meta name="author" content="Xun Tu">
   <meta name="author" content="Karthik Desingh">
-  <title>See2Push: Learning Point Cloud Policies for Non-prehensile Loco-manipulation via Distillation</title>
+  <title>See2Push: Distilling Privileged Policies into Point-Cloud Policies for Non-Prehensile Loco-Manipulation</title>
   <link rel="stylesheet" href="vendor/bulma.min.css">
   <link rel="stylesheet" href="vendor/nerfies.css">
   <link rel="stylesheet" href="vendor/fonts.css">
@@ -38,7 +38,7 @@
         <source src="assets/phineas-long-distance.mp4" type="video/mp4">
       </video>
     </div>
-    <h1 class="title opening-title" id="opening-title"><span>See2Push:</span> <span>Learning <span class="compound">Point Cloud</span> <span class="compound">Policies for Non-prehensile</span> <span class="compound">Loco-manipulation</span> <span class="compound">via Distillation</span></span></h1>
+    <h1 class="title opening-title" id="opening-title"><span>See2Push:</span> <span>Distilling Privileged Policies into <span class="compound">Point-Cloud</span> Policies for <span class="compound">Non-Prehensile</span> <span class="compound">Loco-Manipulation</span></span></h1>
     <a class="opening-scroll" href="#overview">Explore the project
       <svg viewBox="0 0 24 24" width="22" height="20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
     </a>
@@ -63,7 +63,7 @@
 
   <section id="overview" class="section" aria-label="Project overview">
     <div class="project-meta">
-      <h2><strong>See2Push:</strong> Learning <span class="compound">Point Cloud</span> <span class="compound">Policies for Non-prehensile</span> <span class="compound">Loco-manipulation</span> <span class="compound">via Distillation</span></h2>
+      <h2><strong>See2Push:</strong> Distilling Privileged Policies into <span class="compound">Point-Cloud</span> Policies for <span class="compound">Non-Prehensile</span> <span class="compound">Loco-Manipulation</span></h2>
       <ul class="publication-authors" aria-label="Authors">
         <li>Minghao Zou</li>
         <li>Xun Tu</li>
@@ -77,7 +77,7 @@
     </div>
     <div id="abstract" class="reading-width">
       <h2>Abstract</h2>
-      <p>Achieving precise pose alignment across objects with diverse geometries through non-prehensile loco-manipulation requires discovering effective contact interactions. While existing state-based policies have demonstrated promising manipulation performance, they require object state estimates during deployment. To address these challenges, we present See2Push, a framework for learning point cloud-based non-prehensile loco-manipulation policies for a quadrupedal mobile manipulator. We first train a privileged teacher through reinforcement learning, combining contact resets that provide dense coverage across the object geometry with performance-based reset sampling. We then distill the teacher into an egocentric, point cloud-based student policy operating on observations from onboard sensors, using both action supervision and intermediate supervision from the teacher's learned object-centric representation. We evaluate See2Push in simulation using a Boston Dynamics Spot equipped with an arm across ten chairs with distinct geometries, spanning rigid, wheeled, and articulated swivel categories. Our results demonstrate that contact resets improve sample efficiency during teacher training compared with the evaluated exploration baselines and highlight the potential of object-centric latent distillation for precise non-prehensile loco-manipulation under partial observability.</p>
+      <p>Goal-directed object rearrangement through non-prehensile loco-manipulation requires learning effective contact interactions across objects with diverse geometries. While existing state-based policies have demonstrated promising performance in this task, they require reliable object state estimation during deployment. To address these challenges, we present <strong>See2Push</strong>, a framework for learning point cloud-based non-prehensile loco-manipulation policies for a quadrupedal mobile manipulator using onboard sensing. We first train a privileged teacher policy through reinforcement learning using a <em>contact-reset</em> strategy that combines proximal and broad resets through performance-based sampling to improve sample efficiency. We then distill the teacher policy into an egocentric, point cloud-based student policy operating on depth observations from onboard cameras. The student receives supervision from both the teacher's predicted actions and its latent object representation. We evaluate <strong>See2Push</strong> in simulation using a Boston Dynamics Spot equipped with an arm across ten objects with distinct geometries, spanning rigid, wheeled, and articulated swivel categories. Our simulation results demonstrate that the proposed <em>contact-reset</em> strategy improves sample efficiency during teacher training across all three object categories compared with other exploration baselines. Furthermore, incorporating supervision from the teacher's latent object representation improves the student's success rate by 13.5% over action-only distillation, averaged across object categories under position and yaw tolerances of 5 cm and 5°, respectively.</p>
     </div>
   </section>
 

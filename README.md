@@ -1,4 +1,4 @@
-# See2Push: Learning Point Cloud Policies for Non-prehensile Loco-manipulation via Distillation
+# See2Push: Distilling Privileged Policies into Point-Cloud Policies for Non-Prehensile Loco-Manipulation
 
 **Minghao Zou, Xun Tu, Karthik Desingh**  
 University of Minnesota, Twin Cities
