@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="See2Push distills a visual policy for pushing wheeled, rigid and swivel chairs from partial point clouds.">
+  <meta name="author" content="Minghao Zou">
+  <meta name="author" content="Xun Tu">
+  <meta name="author" content="Karthik Desingh">
+  <title>See2Push: Learning Point Cloud Policies for Non-prehensile Loco-manipulation via Distillation</title>
+  <link rel="stylesheet" href="vendor/bulma.min.css">
+  <link rel="stylesheet" href="vendor/nerfies.css">
+  <link rel="stylesheet" href="vendor/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#abstract">Skip to abstract</a>
+<main id="main">
+  <section id="intro" class="opening" aria-labelledby="opening-title">
+    <script>
+      // Hide before first paint. The fallback also works if the main script fails.
+      if ((!location.hash || location.hash === '#intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const intro = document.getElementById('intro')
+        intro.classList.add('opening-pending')
+        setTimeout(() => {
+          if (intro.classList.contains('opening-pending')) {
+            intro.classList.add('opening-still')
+            intro.classList.remove('opening-pending')
+          }
+        }, 2700)
+      }
+    </script>
+    <div class="opening-frame">
+      <video class="opening-video" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" poster="assets/phineas-poster.webp" aria-label="Phineas long-distance student rollout">
+        <source src="assets/phineas-long-distance.mp4" type="video/mp4">
+      </video>
+    </div>
+    <h1 class="title opening-title" id="opening-title"><span>See2Push:</span> <span>Learning <span class="compound">Point Cloud</span> <span class="compound">Policies for Non-prehensile</span> <span class="compound">Loco-manipulation</span> <span class="compound">via Distillation</span></span></h1>
+    <a class="opening-scroll" href="#overview">Explore the project
+      <svg viewBox="0 0 24 24" width="22" height="20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>
+    </a>
+  </section>
+
+  <nav class="site-nav" aria-label="Project sections">
+    <div>
+      <a class="wordmark" href="#intro" aria-label="See2Push opening">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="currentColor">
+          <circle cx="3" cy="11" r="1.6"/><circle cx="3" cy="19" r="1.6"/>
+          <circle cx="10" cy="7" r="2"/><circle cx="10" cy="15" r="2"/><circle cx="10" cy="23" r="2"/>
+          <circle cx="17" cy="3" r="2.3"/><circle cx="17" cy="11" r="2.3"/><circle cx="17" cy="19" r="2.3"/><circle cx="17" cy="27" r="2.3"/>
+          <circle cx="24" cy="7" r="2.6"/><circle cx="24" cy="15" r="2.6"/><circle cx="24" cy="23" r="2.6"/>
+        </svg><span>See2Push</span>
+      </a>
+      <a href="#overview">Overview</a>
+      <a href="#rollouts">Rollouts</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+    </div>
+  </nav>
+
+  <section id="overview" class="section" aria-label="Project overview">
+    <div class="project-meta">
+      <h2><strong>See2Push:</strong> Learning <span class="compound">Point Cloud</span> <span class="compound">Policies for Non-prehensile</span> <span class="compound">Loco-manipulation</span> <span class="compound">via Distillation</span></h2>
+      <ul class="publication-authors" aria-label="Authors">
+        <li>Minghao Zou</li>
+        <li>Xun Tu</li>
+        <li>Karthik Desingh</li>
+      </ul>
+      <p class="publication-affiliation">Department of Computer Science &amp; Engineering<br>University of Minnesota, Twin Cities</p>
+      <div class="publication-links" aria-label="Project resources">
+        <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h8"/></svg>Paper (Coming Soon)</button>
+        <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49l-.01 2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Code (Coming Soon)</button>
+      </div>
+    </div>
+    <div id="abstract" class="reading-width">
+      <h2>Abstract</h2>
+      <p>Achieving precise pose alignment across objects with diverse geometries through non-prehensile loco-manipulation requires discovering effective contact interactions. While existing state-based policies have demonstrated promising manipulation performance, they require object state estimates during deployment. To address these challenges, we present See2Push, a framework for learning point cloud-based non-prehensile loco-manipulation policies for a quadrupedal mobile manipulator. We first train a privileged teacher through reinforcement learning, combining contact resets that provide dense coverage across the object geometry with performance-based reset sampling. We then distill the teacher into an egocentric, point cloud-based student policy operating on observations from onboard sensors, using both action supervision and intermediate supervision from the teacher's learned object-centric representation. We evaluate See2Push in simulation using a Boston Dynamics Spot equipped with an arm across ten chairs with distinct geometries, spanning rigid, wheeled, and articulated swivel categories. Our results demonstrate that contact resets improve sample efficiency during teacher training compared with the evaluated exploration baselines and highlight the potential of object-centric latent distillation for precise non-prehensile loco-manipulation under partial observability.</p>
+    </div>
+  </section>
+
+  <section id="rollouts" aria-labelledby="featured">
+    <div class="stage">
+          <div class="shell">
+            <div class="intro">
+              <h2 id="featured">Autonomous <span>Loco-Manipulation</span></h2>
+            </div>
+            <div class="viewer">
+              <div class="screen">
+                <video id="player" controls muted playsinline preload="metadata" poster="assets/gallery/steelcase-move-full.webp"
+                  aria-label="Steelcase Move rollout" src="assets/gallery/steelcase-move.mp4">
+                  <a href="assets/gallery/steelcase-move.mp4">Open the Steelcase Move video</a>
+                </video>
+              </div>
+              <div class="viewer-actions rollout-nav" role="group" aria-label="Rollout navigation" hidden>
+                <button id="prev" type="button" aria-controls="player"><span aria-hidden="true">←</span> Previous</button>
+                <output id="position" aria-live="polite" aria-atomic="true">7 of 10</output>
+                <button id="next" type="button" aria-controls="player">Next <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section id="gallery" class="shell library" aria-labelledby="library-heading">
+          <div class="library-header">
+            <h3 id="library-heading">Choose a chair</h3>
+            <div class="filters" hidden role="group" aria-label="Filter by chair type">
+              <button type="button" data-filter="all" aria-pressed="true">All <span>10</span></button>
+              <button type="button" data-filter="rigid" aria-pressed="false">Rigid <span>5</span></button>
+              <button type="button" data-filter="wheeled" aria-pressed="false">Wheeled <span>2</span></button>
+              <button type="button" data-filter="swivel" aria-pressed="false">Swivel <span>3</span></button>
+            </div>
+          </div>
+          <ul id="chairs" class="chair-grid">
+            <li><a class="chair-tile" href="assets/gallery/armchair.mp4" data-type="rigid" data-poster="assets/gallery/armchair-full.webp" aria-label="Play Armchair">
+            <span class="thumb"><img src="assets/gallery/armchair.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>Armchair</strong><small>Rigid</small></span>
+          </a></li>
+            <li><a class="chair-tile" href="assets/gallery/petite.mp4" data-type="rigid" data-poster="assets/gallery/petite-full.webp" aria-label="Play Petite">
+            <span class="thumb"><img src="assets/gallery/petite.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>Petite</strong><small>Rigid</small></span>
+          </a></li>
+            <li><a class="chair-tile" href="assets/gallery/des-peres.mp4" data-type="rigid" data-poster="assets/gallery/des-peres-full.webp" aria-label="Play Des Peres">
+            <span class="thumb"><img src="assets/gallery/des-peres.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>Des Peres</strong><small>Rigid</small></span>
+          </a></li>
+            <li><a class="chair-tile" href="assets/gallery/caprice-c.mp4" data-type="rigid" data-poster="assets/gallery/caprice-c-full.webp" aria-label="Play Caprice C">
+            <span class="thumb"><img src="assets/gallery/caprice-c.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>Caprice C</strong><small>Rigid</small></span>
+          </a></li>
+            <li><a class="chair-tile" href="assets/gallery/chair-array.mp4" data-type="rigid" data-poster="assets/gallery/chair-array-full.webp" aria-label="Play Chair Array">
+            <span class="thumb"><img src="assets/gallery/chair-array.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>Chair Array</strong><small>Rigid</small></span>
+          </a></li>
+            <li><a class="chair-tile" href="assets/gallery/movi-nester.mp4" data-type="wheeled" data-poster="assets/gallery/movi-nester-full.webp" aria-label="Play Movi Nester">
+            <span class="thumb"><img src="assets/gallery/movi-nester.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>Movi Nester</strong><small>Wheeled</small></span>
+          </a></li>
+            <li><a class="chair-tile" href="assets/gallery/steelcase-move.mp4" data-type="wheeled" data-poster="assets/gallery/steelcase-move-full.webp" aria-label="Play Steelcase Move">
+            <span class="thumb"><img src="assets/gallery/steelcase-move.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>Steelcase Move</strong><small>Wheeled</small></span>
+          </a></li>
+            <li><a class="chair-tile" href="assets/gallery/qivi.mp4" data-type="swivel" data-poster="assets/gallery/qivi-full.webp" aria-label="Play QiVi">
+            <span class="thumb"><img src="assets/gallery/qivi.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>QiVi</strong><small>Swivel</small></span>
+          </a></li>
+            <li><a class="chair-tile" href="assets/gallery/phineas.mp4" data-type="swivel" data-poster="assets/gallery/phineas-full.webp" aria-label="Play Phineas">
+            <span class="thumb"><img src="assets/gallery/phineas.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>Phineas</strong><small>Swivel</small></span>
+          </a></li>
+            <li><a class="chair-tile" href="assets/gallery/steelbook.mp4" data-type="swivel" data-poster="assets/gallery/steelbook-full.webp" aria-label="Play Steelbook">
+            <span class="thumb"><img src="assets/gallery/steelbook.webp" width="720" height="405" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+            <span class="chair-tile-label"><strong>Steelbook</strong><small>Swivel</small></span>
+          </a></li>
+          </ul>
+        </section>
+  </section>
+
+  <section id="method" class="section">
+    <div class="container">
+      <h2 class="section-heading">Method</h2>
+      <a class="pipeline-link" href="assets/framework_pipeline.png" aria-label="Enlarge the See2Push pipeline">
+        <img class="pipeline" src="assets/framework_pipeline.png" width="5000" height="3027" alt="Contact reset generation, privileged teacher training and point cloud student distillation" loading="lazy">
+      </a>
+      <div class="method-steps">
+        <div><h3>Contact Reset-Based Exploration</h3>
+          <p>We generate contact resets by sampling contact anchors on the object’s collision geometry and solving for feasible robot configurations. Performance-based reset sampling progressively shifts the initialization distribution from contact resets to broad resets.</p></div>
+        <div><h3>Privileged Teacher Training</h3>
+          <p>We train a privileged teacher policy using PPO within a hierarchical control framework. An object-centric encoder combines the object shape feature and ground-truth object state into an object-centric latent for policy learning.</p></div>
+        <div><h3>Point Cloud-Based Student Policy</h3>
+          <p>To mitigate arm self-occlusion, a Transformer-based encoder processes a seven-frame history of partial point clouds, proprioception, and previous actions. We distill the privileged teacher into the student through both object-centric latent and action supervision.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="section">
+    <div class="reading-width">
+      <h2 class="section-heading">Results</h2>
+    </div>
+    <figure id="teacher-training" aria-labelledby="training-heading">
+      <div class="reading-width">
+        <h3 id="training-heading">Teacher training curves</h3>
+        <p>With contact resets, teachers learned faster across all three chair categories. During training, we measured success with wider tolerances of <strong>15 cm and 15°</strong>.</p>
+      </div>
+      <a class="training-chart" href="assets/teacher_training_success_current.png" aria-label="Open full-size teacher training curves for wheeled, rigid and swivel chairs">
+        <img src="assets/teacher_training_success_current.png" width="2023" height="594" loading="lazy" alt="Training success rises earliest with contact resets, later with grasp guidance, and stays near zero with broad resets.">
+        <div class="training-stack" aria-hidden="true">
+          <div class="training-key"><span>Contact resets</span><span>Grasp guidance</span><span>Broad resets</span></div>
+          <span>Training success (%) by environment transitions (millions)</span>
+          <!-- Show the same three plots vertically on narrow screens. -->
+          <svg viewBox="67 12 656 452"><image href="assets/teacher_training_success_current.png" width="2023" height="594"/></svg>
+          <svg viewBox="723 12 656 452"><image href="assets/teacher_training_success_current.png" width="2023" height="594"/></svg>
+          <svg viewBox="1371 12 656 452"><image href="assets/teacher_training_success_current.png" width="2023" height="594"/></svg>
+        </div>
+      </a>
+      <figcaption class="reading-width">For contact resets and grasp guidance, lines show the mean across three training seeds and shading shows ±1 standard deviation. Broad resets used one seed.</figcaption>
+    </figure>
+    <div id="student-ablations">
+      <div class="reading-width">
+        <h3>Student policies and ablations</h3>
+        <p>See2Push achieved the highest SR₅ and lowest mean final position error among the visual students in every category. We evaluated each policy on 512 trials per chair across four common evaluation seeds.</p>
+        <p>Success requires the chair to stay within both position and yaw tolerances throughout the final second. SR₁₅, SR₁₀ and SR₅ use 15 cm and 15°, 10 cm and 10°, and 5 cm and 5°, respectively.</p>
+      </div>
+      <table class="table is-fullwidth results-table" aria-describedby="ablation-notes">
+        <caption class="sr-only">Student ablations and privileged teacher reference by chair category. Higher success rates and lower errors and fall rates are better.</caption>
+        <colgroup><col class="method-column"><col span="6"></colgroup>
+          <tbody>
+            <tr class="family"><th scope="rowgroup">Wheeled chairs <span>(N = 2)</span></th><th scope="col">SR₁₅ <span>% ↑</span></th><th scope="col">SR₁₀ <span>% ↑</span></th><th scope="col">SR₅ <span>% ↑</span></th><th scope="col">Position <span>cm ↓</span></th><th scope="col">Yaw <span>° ↓</span></th><th scope="col">Falls <span>% ↓</span></th></tr>
+            <tr class="reference"><th scope="row">Privileged teacher</th><td>95.61</td><td>91.99</td><td>72.85</td><td>6.32</td><td>6.12</td><td>1.76</td></tr>
+            <tr><th scope="row">VBC student</th><td>94.24</td><td>83.59</td><td>35.16</td><td>8.95</td><td>7.48</td><td><strong><em>1.37</em></strong></td></tr>
+            <tr><th scope="row">Without latent distillation</th><td>91.60</td><td>79.39</td><td>32.13</td><td>9.22</td><td>7.85</td><td>1.76</td></tr>
+            <tr><th scope="row">Without history</th><td>92.38</td><td>83.40</td><td>43.85</td><td>8.90</td><td>8.35</td><td><strong>1.66</strong></td></tr>
+            <tr><th scope="row">Without Transformer</th><td><strong>94.43</strong></td><td><strong>89.06</strong></td><td><strong>62.01</strong></td><td><strong>7.17</strong></td><td><strong>7.37</strong></td><td>1.76</td></tr>
+            <tr class="ours"><th scope="row">See2Push</th><td><strong><em>95.21</em></strong></td><td><strong><em>91.31</em></strong></td><td><strong><em>63.48</em></strong></td><td><strong><em>6.48</em></strong></td><td><strong><em>6.60</em></strong></td><td>1.86</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="family"><th scope="rowgroup">Rigid chairs <span>(N = 5)</span></th><th scope="col">SR₁₅ <span>% ↑</span></th><th scope="col">SR₁₀ <span>% ↑</span></th><th scope="col">SR₅ <span>% ↑</span></th><th scope="col">Position <span>cm ↓</span></th><th scope="col">Yaw <span>° ↓</span></th><th scope="col">Falls <span>% ↓</span></th></tr>
+            <tr class="reference"><th scope="row">Privileged teacher</th><td>94.30</td><td>93.87</td><td>88.20</td><td>6.74</td><td>3.82</td><td>4.69</td></tr>
+            <tr><th scope="row">VBC student</th><td>73.16</td><td>62.50</td><td>32.73</td><td>19.49</td><td>16.81</td><td>20.39</td></tr>
+            <tr><th scope="row">Without latent distillation</th><td>84.80</td><td>83.63</td><td>72.27</td><td>14.21</td><td>9.43</td><td>13.12</td></tr>
+            <tr><th scope="row">Without history</th><td><strong>85.70</strong></td><td>84.41</td><td>73.48</td><td>13.42</td><td>9.52</td><td><strong>12.27</strong></td></tr>
+            <tr><th scope="row">Without Transformer</th><td>85.51</td><td><strong>84.45</strong></td><td><strong>75.86</strong></td><td><strong>13.27</strong></td><td><strong>8.82</strong></td><td>12.66</td></tr>
+            <tr class="ours"><th scope="row">See2Push</th><td><strong><em>86.91</em></strong></td><td><strong><em>86.25</em></strong></td><td><strong><em>78.24</em></strong></td><td><strong><em>12.13</em></strong></td><td><strong><em>7.68</em></strong></td><td><strong><em>11.45</em></strong></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="family"><th scope="rowgroup">Swivel chairs <span>(N = 3)</span></th><th scope="col">SR₁₅ <span>% ↑</span></th><th scope="col">SR₁₀ <span>% ↑</span></th><th scope="col">SR₅ <span>% ↑</span></th><th scope="col">Position <span>cm ↓</span></th><th scope="col">Yaw <span>° ↓</span></th><th scope="col">Falls <span>% ↓</span></th></tr>
+            <tr class="reference"><th scope="row">Privileged teacher</th><td>88.41</td><td>71.74</td><td>31.84</td><td>11.19</td><td>7.18</td><td>2.15</td></tr>
+            <tr><th scope="row">VBC student</th><td>80.53</td><td>58.98</td><td>21.55</td><td>13.45</td><td>10.41</td><td>2.93</td></tr>
+            <tr><th scope="row">Without latent distillation</th><td>85.16</td><td><strong><em>67.71</em></strong></td><td><strong>26.69</strong></td><td><strong>11.15</strong></td><td><strong>8.33</strong></td><td><strong><em>1.69</em></strong></td></tr>
+            <tr><th scope="row">Without history</th><td>84.64</td><td>66.41</td><td>26.24</td><td>11.49</td><td>8.56</td><td><strong>2.02</strong></td></tr>
+            <tr><th scope="row">Without Transformer</th><td><strong>85.74</strong></td><td>66.54</td><td>26.43</td><td>12.93</td><td>8.84</td><td>2.21</td></tr>
+            <tr class="ours"><th scope="row">See2Push</th><td><strong><em>86.13</em></strong></td><td><strong>67.38</strong></td><td><strong><em>29.75</em></strong></td><td><strong><em>10.84</em></strong></td><td><strong><em>8.08</em></strong></td><td><strong>2.02</strong></td></tr>
+          </tbody>
+      </table>
+      <div class="reading-width" id="ablation-notes">
+        <p><strong><em>Bold italic</em></strong> and <strong>bold</strong> mark the best and second-best visual students. The privileged teacher provides a reference. Position and yaw report mean final errors. The fall rate is the percentage of trials in which the robot or chair fell. Each chair contributes equally to its category average.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="container has-text-centered"><a href="#intro" class="back-top">Back to top ↑</a><p>Page template adapted from <a href="https://mobile-aloha.github.io/">Mobile ALOHA</a>, <a href="https://nerfies.github.io/">Nerfies</a>, and <a href="https://robot-parkour.github.io/">Robot Parkour</a>. <a href="vendor/NOTICE.md">Template credits and licenses</a>.</p></div></footer>
+</body>
+</html>
